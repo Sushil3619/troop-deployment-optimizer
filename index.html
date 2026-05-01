@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military Deployment Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Military Deployment Optimizer</h3>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#input">Mission Input</a></li>
+                <li><a href="#predictions">Analysis</a></li>
+                <li><a href="#optimization">Optimization</a></li>
+                <li><a href="#recommendations">Recommendations</a></li>
+                <li><a href="#visualizations">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Deployment Resource Optimizer</h1>
+                <p class="hero-tagline">Advanced AI-Powered Military Resource Allocation & Mission Planning</p>
+                <div class="hero-actions">
+                    <a href="#input" class="btn btn--primary">Plan Mission</a>
+                    <button id="loadSampleBtn" class="btn btn--secondary">Load Sample Scenario</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Input Section -->
+    <section id="input" class="input-section">
+        <div class="container">
+            <h2 class="section-title">Mission Parameters Input</h2>
+            
+            <!-- Mission Parameters -->
+            <div class="input-grid">
+                <div class="parameter-group">
+                    <h3 class="group-title"><i class="fas fa-crosshairs"></i> Mission Parameters</h3>
+                    <div class="parameter-item">
+                        <label for="missionType" class="form-label">Mission Type</label>
+                        <select id="missionType" class="form-control">
+                            <option value="Border_Security">Border Security</option>
+                            <option value="Peacekeeping">Peacekeeping</option>
+                            <option value="Counter_Terrorism">Counter Terrorism</option>
+                            <option value="Humanitarian_Aid">Humanitarian Aid</option>
+                            <option value="Training_Exercise">Training Exercise</option>
+                        </select>
+                    </div>
+                    <div class="parameter-item">
+                        <label for="threatLevel" class="form-label">Threat Level</label>
+                        <select id="threatLevel" class="form-control">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="parameter-item">
+                        <label for="terrainType" class="form-label">Terrain Type</label>
+                        <select id="terrainType" class="form-control">
+                            <option value="Urban">Urban</option>
+                            <option value="Rural">Rural</option>
+                            <option value="Mountain">Mountain</option>
+                            <option value="Desert">Desert</option>
+                            <option value="Forest">Forest</option>
+                        </select>
+                    </div>
+                    <div class="parameter-item">
+                        <label for="weatherCondition" class="form-label">Weather Condition</label>
+                        <select id="weatherCondition" class="form-control">
+                            <option value="Clear">Clear</option>
+                            <option value="Rainy">Rainy</option>
+                            <option value="Snowy">Snowy</option>
+                            <option value="Extreme">Extreme</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Resource Requirements -->
+                <div class="parameter-group">
+                    <h3 class="group-title"><i class="fas fa-users"></i> Resource Requirements</h3>
+                    <div class="parameter-item">
+                        <label for="personnelRequired" class="form-label">Personnel Required</label>
+                        <input type="range" id="personnelRequired" min="50" max="1000" value="200" class="range-input">
+                        <input type="number" id="personnelRequired-number" min="50" max="1000" value="200" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="equipmentUnits" class="form-label">Equipment Units</label>
+                        <input type="range" id="equipmentUnits" min="10" max="200" value="50" class="range-input">
+                        <input type="number" id="equipmentUnits-number" min="10" max="200" value="50" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="vehiclesRequired" class="form-label">Vehicles Required</label>
+                        <input type="range" id="vehiclesRequired" min="5" max="100" value="20" class="range-input">
+                        <input type="number" id="vehiclesRequired-number" min="5" max="100" value="20" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="supplyTons" class="form-label">Supply Tons</label>
+                        <input type="range" id="supplyTons" min="1" max="50" value="10" class="range-input">
+                        <input type="number" id="supplyTons-number" min="1" max="50" value="10" class="number-input">
+                    </div>
+                </div>
+
+                <!-- Operational Factors -->
+                <div class="parameter-group">
+                    <h3 class="group-title"><i class="fas fa-map-marked-alt"></i> Operational Factors</h3>
+                    <div class="parameter-item">
+                        <label for="distanceKm" class="form-label">Distance (km)</label>
+                        <input type="range" id="distanceKm" min="10" max="500" value="100" class="range-input">
+                        <input type="number" id="distanceKm-number" min="10" max="500" value="100" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="durationDays" class="form-label">Duration (Days)</label>
+                        <input type="range" id="durationDays" min="1" max="365" value="30" class="range-input">
+                        <input type="number" id="durationDays-number" min="1" max="365" value="30" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="accessibilityScore" class="form-label">Accessibility Score (1-10)</label>
+                        <input type="range" id="accessibilityScore" min="1" max="10" value="7" class="range-input">
+                        <input type="number" id="accessibilityScore-number" min="1" max="10" value="7" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="communicationQuality" class="form-label">Communication Quality (1-10)</label>
+                        <input type="range" id="communicationQuality" min="1" max="10" value="7" class="range-input">
+                        <input type="number" id="communicationQuality-number" min="1" max="10" value="7" class="number-input">
+                    </div>
+                </div>
+
+                <!-- Strategic Factors -->
+                <div class="parameter-group">
+                    <h3 class="group-title"><i class="fas fa-chess-board"></i> Strategic Factors</h3>
+                    <div class="parameter-item">
+                        <label for="populationDensity" class="form-label">Population Density (per sq km)</label>
+                        <input type="range" id="populationDensity" min="0" max="1000" value="100" class="range-input">
+                        <input type="number" id="populationDensity-number" min="0" max="1000" value="100" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="infrastructureScore" class="form-label">Infrastructure Score (1-10)</label>
+                        <input type="range" id="infrastructureScore" min="1" max="10" value="6" class="range-input">
+                        <input type="number" id="infrastructureScore-number" min="1" max="10" value="6" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="politicalStability" class="form-label">Political Stability (1-10)</label>
+                        <input type="range" id="politicalStability" min="1" max="10" value="6" class="range-input">
+                        <input type="number" id="politicalStability-number" min="1" max="10" value="6" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="intelligenceLevel" class="form-label">Intelligence Level (1-10)</label>
+                        <input type="range" id="intelligenceLevel" min="1" max="10" value="6" class="range-input">
+                        <input type="number" id="intelligenceLevel-number" min="1" max="10" value="6" class="number-input">
+                    </div>
+                </div>
+
+                <!-- Available Resources -->
+                <div class="parameter-group">
+                    <h3 class="group-title"><i class="fas fa-warehouse"></i> Available Resources</h3>
+                    <div class="parameter-item">
+                        <label for="availablePersonnel" class="form-label">Available Personnel</label>
+                        <input type="range" id="availablePersonnel" min="100" max="2000" value="300" class="range-input">
+                        <input type="number" id="availablePersonnel-number" min="100" max="2000" value="300" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="availableEquipment" class="form-label">Available Equipment</label>
+                        <input type="range" id="availableEquipment" min="20" max="400" value="80" class="range-input">
+                        <input type="number" id="availableEquipment-number" min="20" max="400" value="80" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="availableVehicles" class="form-label">Available Vehicles</label>
+                        <input type="range" id="availableVehicles" min="10" max="200" value="30" class="range-input">
+                        <input type="number" id="availableVehicles-number" min="10" max="200" value="30" class="number-input">
+                    </div>
+                    <div class="parameter-item">
+                        <label for="budgetAllocated" class="form-label">Budget Allocated ($)</label>
+                        <input type="range" id="budgetAllocated" min="100000" max="5000000" value="1000000" class="range-input">
+                        <input type="number" id="budgetAllocated-number" min="100000" max="5000000" value="1000000" class="number-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Scenarios -->
+            <div class="sample-controls">
+                <h4>Load Sample Scenarios:</h4>
+                <div class="sample-buttons">
+                    <button class="btn btn--outline" data-sample="0">High-Risk Border Security</button>
+                    <button class="btn btn--outline" data-sample="1">Humanitarian Aid Mission</button>
+                    <button class="btn btn--outline" data-sample="2">Counter-Terrorism Operation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictions Section -->
+    <section id="predictions" class="predictions-section">
+        <div class="container">
+            <h2 class="section-title">Deployment Analysis</h2>
+            <div class="predictions-grid">
+                <div class="prediction-card deployment-status-card">
+                    <h3><i class="fas fa-check-circle"></i> Deployment Status</h3>
+                    <div class="status-display">
+                        <div class="status-badge" id="deploymentStatus">Approved</div>
+                        <div class="efficiency-category" id="efficiencyCategory">High Efficiency</div>
+                        <div class="confidence-level">
+                            <span>Confidence: </span>
+                            <span id="deploymentConfidence">85%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prediction-card success-score-card">
+                    <h3><i class="fas fa-trophy"></i> Success Score</h3>
+                    <div class="score-gauge">
+                        <div class="gauge-container">
+                            <div class="gauge-background"></div>
+                            <div class="gauge-fill" id="successGaugeFill"></div>
+                            <div class="gauge-center">
+                                <span class="gauge-value" id="successScore">78</span>
+                                <span class="gauge-unit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prediction-card risk-score-card">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Risk Assessment</h3>
+                    <div class="risk-display">
+                        <div class="risk-level" id="riskLevel">Medium</div>
+                        <div class="risk-score" id="riskScore">32%</div>
+                        <div class="risk-indicators" id="riskIndicators">
+                            <div class="risk-factor">Threat Level: ⚠️ Medium</div>
+                            <div class="risk-factor">Weather: ✅ Clear</div>
+                            <div class="risk-factor">Terrain: ✅ Manageable</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prediction-card cost-analysis-card">
+                    <h3><i class="fas fa-dollar-sign"></i> Cost Analysis</h3>
+                    <div class="cost-display">
+                        <div class="estimated-cost" id="estimatedCost">$850,000</div>
+                        <div class="budget-comparison">
+                            <span>Budget: </span>
+                            <span id="budgetStatus" class="budget-adequate">✅ Adequate</span>
+                        </div>
+                        <div class="cost-efficiency" id="costEfficiency">Cost Efficient</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Optimization Section -->
+    <section id="optimization" class="optimization-section">
+        <div class="container">
+            <h2 class="section-title">Resource Optimization</h2>
+            <div class="optimization-grid">
+                <div class="optimization-card resource-adequacy-card">
+                    <h3><i class="fas fa-balance-scale"></i> Resource Adequacy</h3>
+                    <div class="adequacy-indicators" id="adequacyIndicators">
+                        <div class="adequacy-item">
+                            <span class="resource-name">Personnel:</span>
+                            <div class="adequacy-bar">
+                                <div class="adequacy-fill personnel-fill"></div>
+                            </div>
+                            <span class="adequacy-ratio">150%</span>
+                        </div>
+                        <div class="adequacy-item">
+                            <span class="resource-name">Equipment:</span>
+                            <div class="adequacy-bar">
+                                <div class="adequacy-fill equipment-fill"></div>
+                            </div>
+                            <span class="adequacy-ratio">160%</span>
+                        </div>
+                        <div class="adequacy-item">
+                            <span class="resource-name">Vehicles:</span>
+                            <div class="adequacy-bar">
+                                <div class="adequacy-fill vehicles-fill"></div>
+                            </div>
+                            <span class="adequacy-ratio">150%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-card allocation-card">
+                    <h3><i class="fas fa-chart-pie"></i> Optimal Allocation</h3>
+                    <div class="allocation-recommendations" id="allocationRecommendations">
+                        <div class="allocation-item">
+                            <span class="allocation-label">Personnel Allocation:</span>
+                            <span class="allocation-value">200 / 300 available</span>
+                        </div>
+                        <div class="allocation-item">
+                            <span class="allocation-label">Equipment Deployment:</span>
+                            <span class="allocation-value">50 / 80 available</span>
+                        </div>
+                        <div class="allocation-item">
+                            <span class="allocation-label">Vehicle Assignment:</span>
+                            <span class="allocation-value">20 / 30 available</span>
+                        </div>
+                        <div class="allocation-item">
+                            <span class="allocation-label">Supply Requirements:</span>
+                            <span class="allocation-value">10 tons</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-card timeline-card">
+                    <h3><i class="fas fa-clock"></i> Timeline Optimization</h3>
+                    <div class="timeline-display">
+                        <div class="timeline-item">
+                            <span class="timeline-phase">Deployment Phase:</span>
+                            <span class="timeline-duration">2-3 days</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-phase">Operation Phase:</span>
+                            <span class="timeline-duration" id="operationDuration">30 days</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-phase">Withdrawal Phase:</span>
+                            <span class="timeline-duration">1-2 days</span>
+                        </div>
+                        <div class="timeline-total">
+                            <span class="timeline-label">Total Timeline:</span>
+                            <span class="timeline-value" id="totalTimeline">33-35 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section id="recommendations" class="recommendations-section">
+        <div class="container">
+            <h2 class="section-title">Military Recommendations</h2>
+            <div class="recommendations-list" id="recommendationsList">
+                <!-- Dynamic recommendations will be inserted here -->
+            </div>
+            <div class="export-section">
+                <button id="exportBtn" class="btn btn--primary">
+                    <i class="fas fa-download"></i> Export Deployment Plan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualizations Section -->
+    <section id="visualizations" class="visualizations-section">
+        <div class="container">
+            <h2 class="section-title">Mission Dashboard</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Resource Allocation</h3>
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="allocationChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Risk vs Success Analysis</h3>
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="riskSuccessChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Mission Readiness Dashboard</h3>
+                    <div class="readiness-dashboard" id="readinessDashboard">
+                        <div class="readiness-indicator">
+                            <div class="readiness-label">Personnel Readiness</div>
+                            <div class="readiness-bar">
+                                <div class="readiness-fill personnel-readiness"></div>
+                            </div>
+                            <div class="readiness-value">95%</div>
+                        </div>
+                        <div class="readiness-indicator">
+                            <div class="readiness-label">Equipment Readiness</div>
+                            <div class="readiness-bar">
+                                <div class="readiness-fill equipment-readiness"></div>
+                            </div>
+                            <div class="readiness-value">90%</div>
+                        </div>
+                        <div class="readiness-indicator">
+                            <div class="readiness-label">Logistic Readiness</div>
+                            <div class="readiness-bar">
+                                <div class="readiness-fill logistics-readiness"></div>
+                            </div>
+                            <div class="readiness-value">85%</div>
+                        </div>
+                        <div class="readiness-indicator">
+                            <div class="readiness-label">Communication Readiness</div>
+                            <div class="readiness-bar">
+                                <div class="readiness-fill communication-readiness"></div>
+                            </div>
+                            <div class="readiness-value">92%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Cost Trend Analysis</h3>
+                    <div class="chart-wrapper" style="position: relative; height: 400px;">
+                        <canvas id="costTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Military Deployment Optimizer. Advanced AI-powered resource allocation system.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
